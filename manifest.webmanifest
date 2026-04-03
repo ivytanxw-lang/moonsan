@@ -1,0 +1,16 @@
+{
+  "name": "Moonsan",
+  "short_name": "Moonsan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff8fc",
+  "theme_color": "#ffbfd6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

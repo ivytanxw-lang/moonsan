@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffbfd6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Moonsan" />
+    <title>Moonsan</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Cycle journal</p>
+          <h1>Moonsan</h1>
+          <p class="hero-text">
+            Which phase I'm in and how I should treat myself.
+          </p>
+        </div>
+        <div class="hero-kitty" aria-hidden="true">
+          <div class="moon-orb"></div>
+          <div class="moon-ring moon-ring-one"></div>
+          <div class="moon-ring moon-ring-two"></div>
+          <div class="moon-dot moon-dot-one"></div>
+          <div class="moon-dot moon-dot-two"></div>
+          <div class="moon-dot moon-dot-three"></div>
+          <div class="hero-caption">soft cycle space</div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="card card-highlight summary-card">
+          <div>
+            <p class="section-tag">Today</p>
+            <h2 id="todayPhase">Waiting for your first entry</h2>
+            <p id="todaySummary" class="muted">
+              Add your period dates to see your current cycle phase.
+            </p>
+          </div>
+          <div class="summary-stats">
+            <div class="summary-pill">
+              <span class="summary-label">Cycle day</span>
+              <strong id="cycleDayValue">-</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-label">Barry miles</span>
+              <strong id="milesValue">0.0</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-label">Last mood</span>
+              <strong id="moodValue">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <nav class="tab-bar" aria-label="Tracker sections">
+          <button type="button" class="tab-button active" data-tab="health">Health diary</button>
+          <button type="button" class="tab-button" data-tab="barrys">Barry's training</button>
+          <button type="button" class="tab-button" data-tab="icloud">iPhone + iCloud</button>
+        </nav>
+
+        <section class="tab-panel active" data-panel="health">
+          <section class="grid">
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-tag">Period</p>
+                  <h3>Log your flow</h3>
+                </div>
+              </div>
+              <form id="periodForm" class="form-stack">
+                <label>
+                  Start date
+                  <input type="date" name="startDate" required />
+                </label>
+                <label>
+                  End date
+                  <input type="date" name="endDate" required />
+                </label>
+                <button type="submit">Save period dates</button>
+              </form>
+              <div class="mini-list">
+                <h4>Recent periods</h4>
+                <ul id="periodList"></ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-tag">Daily check-in</p>
+                  <h3>How are you feeling?</h3>
+                </div>
+              </div>
+              <form id="dailyForm" class="form-stack">
+                <label>
+                  Date
+                  <input type="date" name="entryDate" required />
+                </label>
+                <label>
+                  Mood
+                  <select name="mood" required>
+                    <option value="">Choose one</option>
+                    <option>Happy</option>
+                    <option>Calm</option>
+                    <option>Energetic</option>
+                    <option>Emotional</option>
+                    <option>Stressed</option>
+                    <option>Tired</option>
+                    <option>Crampy</option>
+                    <option>Low</option>
+                  </select>
+                </label>
+                <label>
+                  How are you feeling?
+                  <textarea
+                    name="feelings"
+                    rows="3"
+                    placeholder="Example: low energy, cravings, light cramps..."
+                  ></textarea>
+                </label>
+                <label>
+                  Sick today?
+                  <select name="sick">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </label>
+                <button type="submit">Save daily check-in</button>
+              </form>
+              <div class="mini-list">
+                <h4>Recent check-ins</h4>
+                <ul id="dailyList"></ul>
+              </div>
+            </article>
+
+            <article class="card breakout-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-tag">Skin</p>
+                  <h3>Breakout tracker</h3>
+                </div>
+              </div>
+              <form id="breakoutForm" class="form-stack">
+                <label>
+                  Date
+                  <input type="date" name="breakoutDate" required />
+                </label>
+                <label>
+                  Breakout severity
+                  <select name="severity" required>
+                    <option value="">Choose one</option>
+                    <option>Mild</option>
+                    <option>Medium</option>
+                    <option>Intense</option>
+                  </select>
+                </label>
+                <fieldset class="face-map-fieldset">
+                  <legend>Where is the breakout?</legend>
+                  <div id="faceMap" class="face-map" aria-label="Face map">
+                    <button type="button" class="zone zone-forehead" data-zone="Forehead">
+                      Forehead
+                    </button>
+                    <button type="button" class="zone zone-left-cheek" data-zone="Left cheek">
+                      Left cheek
+                    </button>
+                    <button type="button" class="zone zone-nose" data-zone="Nose">
+                      Nose
+                    </button>
+                    <button type="button" class="zone zone-right-cheek" data-zone="Right cheek">
+                      Right cheek
+                    </button>
+                    <button type="button" class="zone zone-chin" data-zone="Chin">
+                      Chin
+                    </button>
+                    <button type="button" class="zone zone-jaw" data-zone="Jawline">
+                      Jawline
+                    </button>
+                  </div>
+                </fieldset>
+                <input type="hidden" name="zones" />
+                <label>
+                  Skin notes
+                  <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="Example: painful chin breakout, oily forehead..."
+                  ></textarea>
+                </label>
+                <button type="submit">Save breakout log</button>
+              </form>
+              <div class="mini-list">
+                <h4>Recent breakouts</h4>
+                <ul id="breakoutList"></ul>
+              </div>
+            </article>
+
+            <article class="card card-soft">
+              <div class="card-heading">
+                <div>
+                  <p class="section-tag">Insights</p>
+                  <h3>Your quick trends</h3>
+                </div>
+              </div>
+              <div class="insights" id="insights"></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="tab-panel" data-panel="barrys">
+          <section class="grid barrys-grid">
+            <article class="card card-highlight">
+              <div class="card-heading">
+                <div>
+                  <p class="section-tag">Barry's</p>
+                  <h3>Training diary</h3>
+                </div>
+              </div>
+              <form id="barrysForm" class="form-stack">
+                <label>
+                  Class date
+                  <input type="date" name="trainingDate" required />
+                </label>
+                <label>
+                  Distance in miles
+                  <input type="number" name="distance" step="0.01" min="0" required />
+                </label>
+                <label>
+                  Instructor
+                  <input
+                    type="text"
+                    name="instructor"
+                    placeholder="Example: Rachel"
+                  />
+                </label>
+                <label>
+                  How did class feel?
+                  <select name="feeling" required>
+                    <option value="">Choose one</option>
+                    <option>Strong</option>
+                    <option>Powerful</option>
+                    <option>Good push</option>
+                    <option>Hard but proud</option>
+                    <option>Tired</option>
+                    <option>Low energy</option>
+                    <option>Sore</option>
+                    <option>Sick / off</option>
+                  </select>
+                </label>
+                <label>
+                  Training notes
+                  <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="Example: strong treadmill day, legs felt heavy, loved the playlist..."
+                  ></textarea>
+                </label>
+                <button type="submit">Save Barry's training</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-tag">Miles</p>
+                  <h3>Barry's totals</h3>
+                </div>
+              </div>
+              <div class="insights" id="barrysStats"></div>
+              <div class="mini-list">
+                <h4>Recent Barry's sessions</h4>
+                <ul id="barrysList"></ul>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="tab-panel" data-panel="icloud">
+          <section class="grid">
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-tag">iPhone + iCloud</p>
+                  <h3>Back up your tracker</h3>
+                </div>
+              </div>
+              <div class="sync-panel">
+                <p class="muted" id="syncStatus">
+                  Your tracker works on iPhone as a home-screen app. Export a backup
+                  to Files and save it in iCloud Drive to keep a copy in iCloud.
+                </p>
+                <div class="button-row">
+                  <button type="button" id="exportButton">Export JSON backup</button>
+                  <button type="button" id="exportCsvButton" class="secondary-button">
+                    Export CSV
+                  </button>
+                  <button type="button" id="importButton" class="secondary-button">
+                    Import backup
+                  </button>
+                </div>
+                <input id="importFile" type="file" accept="application/json" hidden />
+                <div class="install-note">
+                  On iPhone: open in Safari, tap Share, then tap Add to Home Screen.
+                </div>
+              </div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <li class="empty-state">Nothing yet. Your next log will appear here.</li>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
